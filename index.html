@@ -1,238 +1,116 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>詠音ガト2025年歌枠リレー</title>
+<script>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 30px 15px;
-            background-color: #f5f0ff;
-            font-family: sans-serif;
+    // =================================
+    // 動画情報の登録
+    // =================================
+
+    const videos = [
+        {
+            date: "7/5",
+            title: "フレッシュ歌枠リレー",
+            host: "夜桜未來 / ChamCham",
+            staff: "ちくちゅー / 音頭・ルゥ / 九重トキ / おぼろ",
+            url: "https://www.youtube.com/watch?v=GluXoDfCewc"
+        },
+        {
+            date: "7/27",
+            title: "昭和彩るアイドル歌枠リレー",
+            host: "隠神きなこ",
+            url: "https://www.youtube.com/watch?v=CpgT6zM6gO8"
+        },
+        {
+            date: "8/30",
+            title: "魅惑のオッドアイV歌枠リレー",
+            host: "赤石グラナ",
+            url: "https://www.youtube.com/watch?v=Yga9UJpCuFA"
+        },
+        {
+            date: "9/14",
+            title: "ゆったりことこと歌枠リレー",
+            host: "若草寿兎姫 / 殻貝ひめ",
+            url: "https://www.youtube.com/watch?v=bhkd0iqA0Rg"
+        },
+        {
+            date: "10/25",
+            title: "混沌!?神のイタズラ歌枠リレー",
+            host: "湊 海咲",
+            url: "https://www.youtube.com/watch?v=90F31Mm7ykU&t=714s"
+        }
+    ];
+
+    // =================================
+    // YouTube動画IDの自動取得
+    // =================================
+
+    function getVideoId(url) {
+        const parsedUrl = new URL(url);
+
+        if (parsedUrl.hostname === "youtu.be") {
+            return parsedUrl.pathname.split("/")[1];
         }
 
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
+        if (
+            parsedUrl.pathname.startsWith("/live/") ||
+            parsedUrl.pathname.startsWith("/shorts/")
+        ) {
+            return parsedUrl.pathname.split("/")[2];
         }
 
-        h1 {
-            font-size: 24px;
-            color: #333333;
-            text-align: center;
-            margin-bottom: 30px;
-        }
+        return parsedUrl.searchParams.get("v");
+    }
 
-        /* 動画カード */
-        .video-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            background-color: #ffffff;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 15px;
-            box-shadow: 0 3px 10px #00000015;
-        }
+    // =================================
+    // 動画カードの自動生成
+    // =================================
 
-        /* 動画情報 */
-        .video-info {
-            flex: 1;
-            min-width: 0;
-        }
+    const videoList = document.getElementById("video-list");
 
-        /* 日付 */
-        .video-date {
-            color: #9966cc;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
+    videos.forEach(video => {
 
-        /* タイトル */
-        .video-title {
-            color: #333333;
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 8px;
-            overflow-wrap: anywhere;
-        }
+        const url = video.url;
 
-        /* 主催者 */
-        .video-host {
-            color: #777777;
-            font-size: 13px;
-            margin-bottom: 12px;
-        }
+        const videoId = getVideoId(url);
 
-        /* 再生ボタン */
-        .play-button {
-            display: inline-block;
-            padding: 8px 20px;
-            background-color: #ff3333;
-            color: white;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: 0.2s;
-        }
+        const thumbnail =
+            `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
-        .play-button:hover {
-            background-color: #cc0000;
-        }
+        videoList.innerHTML += `
+            <div class="video-card">
 
-        /* サムネイル */
-        .thumbnail {
-            display: block;
-            width: 45%;
-            flex-shrink: 0;
-        }
+                <div class="video-info">
 
-        .thumbnail img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            border-radius: 10px;
-            transition: 0.2s;
-        }
-
-        .thumbnail:hover img {
-            opacity: 0.8;
-        }
-
-        /* スマートフォン対応 */
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 20px;
-            }
-
-            .video-card {
-                padding: 12px;
-                gap: 10px;
-            }
-
-            .video-title {
-                font-size: 14px;
-            }
-
-            .video-date {
-                font-size: 16px;
-            }
-
-            .video-host {
-                font-size: 12px;
-            }
-
-            .play-button {
-                padding: 7px 15px;
-                font-size: 12px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="container">
-
-        <h1>～ 2025年 歌枠リレー ～</h1>
-
-        <div id="video-list"></div>
-
-    </div>
-
-    <script>
-
-        // =================================
-        // 動画情報の登録
-        // =================================
-
-        const videos = [
-            {
-                date: "7/5",
-                title: "フレッシュ歌枠リレー",
-                host: "主催：夜桜未來 / ChamCham 　運営：ちくちゅー / 音頭・ルゥ / 九重トキ / おぼろ",
-                id: "https://www.youtube.com/watch?v=GluXoDfCewc"
-            },
-            {
-                date: "7/27",
-                title: "昭和彩るアイドル歌枠リレー",
-                host: "主催：隠神きなこ",
-                id: "https://www.youtube.com/watch?v=CpgT6zM6gO8"
-            },
-            {
-                date: "8/30",
-                title: "魅惑のオッドアイV歌枠リレー",
-                host: "主催：赤石グラナ",
-                id: "https://www.youtube.com/watch?v=Yga9UJpCuFA"
-            },
-            {
-                date: "9/14",
-                title: "ゆったりことこと歌枠リレー",
-                host: "主催：若草寿兎姫 / 殻貝ひめ",
-                id: "https://www.youtube.com/watch?v=bhkd0iqA0Rg"
-            },
-            {
-                date: "10/25",
-                title: "混沌!?神のイタズラ歌枠リレー",
-                host: "主催：湊 海咲",
-                id: "https://www.youtube.com/watch?v=90F31Mm7ykU&t=714s"
-            }
-        ];
-
-        // =================================
-        // 動画カードの自動生成
-        // =================================
-
-        const videoList = document.getElementById("video-list");
-
-        videos.forEach(video => {
-
-            const url =
-                `https://www.youtube.com/watch?v=${video.id}`;
-
-            const thumbnail =
-                `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
-
-            videoList.innerHTML += `
-                <div class="video-card">
-
-                    <div class="video-info">
-
-                        <div class="video-date">
-                            ${video.date}
-                        </div>
-
-                        <div class="video-title">
-                            ${video.title}
-                        </div>
-
-                        <div class="video-host">
-                            主催：${video.host}
-                        </div>
-
-                        <a class="play-button" href="${url}">
-                            ▶ 再生
-                        </a>
-
+                    <div class="video-date">
+                        ${video.date}
                     </div>
 
-                    <a class="thumbnail" href="${url}">
+                    <div class="video-title">
+                        ${video.title}
+                    </div>
 
-                        <img src="${thumbnail}"
-                             alt="${video.title}"
-                             loading="lazy">
+                    <div class="video-host">
+                        主催：${video.host}
 
+                        ${video.staff
+                            ? `<br>運営：${video.staff}`
+                            : ""}
+                    </div>
+
+                    <a class="play-button" href="${url}">
+                        ▶ 再生
                     </a>
 
                 </div>
-            `;
-        });
-    </script>
-</body>
-</html>
+
+                <a class="thumbnail" href="${url}">
+
+                    <img src="${thumbnail}"
+                         alt="${video.title}"
+                         loading="lazy">
+
+                </a>
+
+            </div>
+        `;
+    });
+
+</script>
