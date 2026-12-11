@@ -1,4 +1,152 @@
-<script>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詠音ガト2025年歌枠リレー</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background-color: #f5f0ff;
+            font-family: sans-serif;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* 動画カード */
+        .video-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background-color: #ffffff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #00000015;
+        }
+
+        /* 動画情報 */
+        .video-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 日付 */
+        .video-date {
+            color: #9966cc;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* タイトル */
+        .video-title {
+            color: #333333;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        /* 主催者 */
+        .video-host {
+            color: #777777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* 再生ボタン */
+        .play-button {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #ff3333;
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .play-button:hover {
+            background-color: #cc0000;
+        }
+
+        /* サムネイル */
+        .thumbnail {
+            display: block;
+            width: 45%;
+            flex-shrink: 0;
+        }
+
+        .thumbnail img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .thumbnail:hover img {
+            opacity: 0.8;
+        }
+
+        /* スマートフォン対応 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .video-card {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .video-title {
+                font-size: 14px;
+            }
+
+            .video-date {
+                font-size: 16px;
+            }
+
+            .video-host {
+                font-size: 12px;
+            }
+
+            .play-button {
+                padding: 7px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>～ 2025年 歌枠リレー ～</h1>
+
+        <div id="video-list"></div>
+
+    </div>
+
+ <script>
 
     // =================================
     // 動画情報の登録
@@ -106,11 +254,10 @@
                     <img src="${thumbnail}"
                          alt="${video.title}"
                          loading="lazy">
-
                 </a>
-
             </div>
         `;
     });
-
 </script>
+</body>
+</html>
